@@ -326,3 +326,26 @@ html.lenis, html.lenis body { height: auto; }
 .footer .nav__logo img.brand-mark { height: 36px; width: auto; margin-right: 2px; }
 .hero__kicker .dot { background: var(--gold); }
 .scroll-progress { background: var(--gold); }
+
+/* ---- loading screen (2026-12-09, asked for by the client): the logo on white with a gold line running
+   under it. Only script switches it on (html.is-loading), so without script it never shows; it lifts
+   itself after 4 s even if the script stops. ---- */
+.loader { display: none; }
+html.is-loading .loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #fff;
+  animation: loader-out 400ms ease 4s forwards; }
+html.is-loading.is-loaded .loader { opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 0s linear 400ms; }
+.loader__in { display: grid; justify-items: center; gap: 28px; }
+.loader__in img { height: 88px; width: auto; max-width: none; animation: loader-logo 600ms cubic-bezier(.2,.7,.2,1) both; }
+.loader__bar { position: relative; display: block; width: 200px; height: 2px; overflow: hidden; border-radius: 2px;
+  background: color-mix(in oklab, var(--ink) 10%, transparent); }
+.loader__bar::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: translateX(-100%);
+  animation: loader-bar 1.1s cubic-bezier(.6,0,.4,1) 150ms infinite; }
+@keyframes loader-logo { from { opacity: 0; transform: translateY(8px); } }
+@keyframes loader-bar { to { transform: translateX(100%); } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+@media (max-width: 639px) { .loader__in { gap: 24px; } .loader__in img { height: 64px; } .loader__bar { width: 144px; } }
+@media (prefers-reduced-motion: reduce) {
+  .loader__in img { animation: none; }
+  .loader__bar::after { animation: none; transform: none; }
+  html.is-loading.is-loaded .loader { transition-duration: 1ms, 0s; transition-delay: 0s, 1ms; }
+}
