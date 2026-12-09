@@ -298,6 +298,7 @@ html.lenis, html.lenis body { height: auto; }
   .hero__backdrop img { object-position: 100% 100%; }
 }
 @media (max-width: 639px) {
+  main > .hero.hero--backdrop > picture.hero__backdrop.layer { top: var(--nav); height: auto; }   /* the picture starts under the fixed bar, not behind it */
   .hero__backdrop img { object-position: 62% 100%; }
   .hero--backdrop .hslide { box-shadow: 0 0 0 4px rgb(255 255 255 / .8), 0 24px 48px -24px rgb(10 28 92 / .45); }
 }

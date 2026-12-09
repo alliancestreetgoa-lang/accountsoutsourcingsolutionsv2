@@ -4,3 +4,5 @@ shots/
 v2/
 img/hero-bg.jpg
 img/hero-bg-sm.jpg
+# the design kit: only the files the page loads are tracked (add a new one with git add -f)
+assets/
