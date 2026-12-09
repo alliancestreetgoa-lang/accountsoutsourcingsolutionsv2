@@ -42,10 +42,20 @@
 </style>
 <link rel="stylesheet" href="css/site.css">
 <link rel="preload" as="image" href="img/logo.png" fetchpriority="high">
-<script>/* loading screen: shown from the first paint, lifted when the page has loaded (0.9 s at least, 3 s at most) */
+<script>/* loading screen: the logo in the centre from the first paint; when the page has loaded (2.4 s at least,
+   6 s at most) the logo travels to its place in the header at the header's size while the white lifts */
 (function(){var h=document.documentElement,t=Date.now(),over=false;h.classList.add('is-loading');
-function lift(){if(over)return;over=true;setTimeout(function(){h.classList.add('is-loaded');setTimeout(function(){h.classList.remove('is-loading','is-loaded')},500)},Math.max(0,900-(Date.now()-t)))}
-if(document.readyState==='complete')lift();else addEventListener('load',lift,{once:true});setTimeout(lift,3000)})();</script>
+function end(){h.classList.remove('is-loading','is-lifting')}
+function lift(){if(over)return;over=true;setTimeout(function(){
+var img=document.querySelector('.loader__in img'),to=document.querySelector('.nav__logo--img img');
+if(!img||!to)return end();
+var a=img.getBoundingClientRect(),b=to.getBoundingClientRect();
+h.classList.add('is-lifting');
+if(!a.height||!b.height||matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(end,600);return}
+img.style.animation='none';img.getBoundingClientRect();
+img.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+(b.height/a.height)+')';
+setTimeout(end,1400)},Math.max(0,2400-(Date.now()-t)))}
+if(document.readyState==='complete')lift();else addEventListener('load',lift,{once:true});setTimeout(lift,6000)})();</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
